@@ -76,3 +76,28 @@
 /daily/2026-09-29/problems/order_item
 /daily/2026-09-29/problems/summary
 /daily/2026-09-29/problems/validated_student
+
+# Additional standalone practice executables.
+/Week6/mini/main
+/week4/chapter10/bsearch
+/week4/chapter10/bsearch_tests
+/week4/chapter10/bst
+/week4/chapter10/chap10_1
+/week4/chapter10/chap10_2
+/week4/chapter10/chap10_3
+/week4/chapter10/chap10_4
+/week4/chapter10/chap10_7
+/week4/chapter10/chap10_8
+/week4/chapter10/chap_6
+/week4/chapter10/hashtable
+/week4/chapter10/linked_list
+/week4/chapter10/merge
+/week4/chapter10/quicksort
+/week5/first
+/week5/iterator_practice
+/week5/practice1
+
+# Generated logging output and an accidental terminal diff capture.
+/Week6/unit1/logging-practice/basic_logs.txt
+/Week6/unit1/logging-practice/logs.jsonl
+/-files --others --exclude-standard |

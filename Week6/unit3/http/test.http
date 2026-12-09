@@ -1,0 +1,15 @@
+### TEST 1: Clean GET Request (200 OK)
+GET https://postman-echo.com/get HTTP/1.1
+Accept-Language: en-US
+
+### TEST 2: POST Request with URL-Encoded Form Data
+POST https://postman-echo.com/post HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+name=Joe%20User&request=Send%20me%20one%20of%20your%20catalogue
+
+### TEST 3: Triggering a 404 Not Found
+GET https://postman-echo.com/status/404 HTTP/1.1
+
+### TEST 4: Triggering a 301 Redirect
+GET https://postman-echo.com/status/301 HTTP/1.1
