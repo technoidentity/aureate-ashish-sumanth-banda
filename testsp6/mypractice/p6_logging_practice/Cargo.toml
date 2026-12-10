@@ -1,0 +1,9 @@
+[package]
+name = "p6_logging_practice"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.54.1", features = ["macros", "rt", "time"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["json"] }

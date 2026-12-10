@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+source "$root/.environment"
+job_id="${1:?Usage: bin/run-job JOB_ID}"
+exec cargo run --quiet --offline --locked --manifest-path "$root/api/Cargo.toml" --bin q01 --features q01 -- "$job_id"

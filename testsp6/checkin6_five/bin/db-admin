@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+source "$root/.environment"
+if [[ "$BACKEND" == native ]]; then
+  exec "$PG_BIN/psql" -X -h "$PG_SOCKET" -U checkin "$@"
+fi
+exec "$CONTAINER_RUNTIME" exec -i "$CONTAINER_NAME" psql -X -U postgres "$@"

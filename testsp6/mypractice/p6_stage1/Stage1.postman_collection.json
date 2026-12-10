@@ -1,0 +1,1597 @@
+{
+  "info": {
+    "name": "P6 Stage 1 self-assessment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Reset one question and run its folder in order. Desired-behaviour checks fail on starter bugs. Q2/Q3/Q10 fault checks are manual; see QUESTIONS.md. No solution code included."
+  },
+  "variable": [
+    {
+      "key": "q1_url",
+      "value": "http://127.0.0.1:8501"
+    },
+    {
+      "key": "q2_url",
+      "value": "http://127.0.0.1:8502"
+    },
+    {
+      "key": "q3_url",
+      "value": "http://127.0.0.1:8503"
+    },
+    {
+      "key": "q4_url",
+      "value": "http://127.0.0.1:8504"
+    },
+    {
+      "key": "q5_url",
+      "value": "http://127.0.0.1:8505"
+    },
+    {
+      "key": "q6_url",
+      "value": "http://127.0.0.1:8506"
+    },
+    {
+      "key": "q7_url",
+      "value": "http://127.0.0.1:8507"
+    },
+    {
+      "key": "q8_url",
+      "value": "http://127.0.0.1:8508"
+    },
+    {
+      "key": "q9_url",
+      "value": "http://127.0.0.1:8509"
+    },
+    {
+      "key": "q10_url",
+      "value": "http://127.0.0.1:8510"
+    },
+    {
+      "key": "q10_location",
+      "value": "/sessions/0"
+    },
+    {
+      "key": "q10_id",
+      "value": "0"
+    }
+  ],
+  "item": [
+    {
+      "name": "Q1",
+      "item": [
+        {
+          "name": "Read session 1",
+          "request": {
+            "method": "GET",
+            "url": "{{q1_url}}/sessions/1",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"id\": 1, \"title\": \"Rust basics\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read session 2",
+          "request": {
+            "method": "GET",
+            "url": "{{q1_url}}/sessions/2",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"id\": 2, \"title\": \"SQL clinic\", \"seats\": 2};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "GET",
+            "url": "{{q1_url}}/sessions/99999",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"session not found\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed id",
+          "request": {
+            "method": "GET",
+            "url": "{{q1_url}}/sessions/abc",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q2",
+      "item": [
+        {
+          "name": "Read session 1",
+          "request": {
+            "method": "GET",
+            "url": "{{q2_url}}/sessions/1",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"id\": 1, \"title\": \"Rust basics\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "GET",
+            "url": "{{q2_url}}/sessions/99999",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"session not found\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed id",
+          "request": {
+            "method": "GET",
+            "url": "{{q2_url}}/sessions/abc",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q3",
+      "item": [
+        {
+          "name": "Read session 1",
+          "request": {
+            "method": "GET",
+            "url": "{{q3_url}}/sessions/1",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"id\": 1, \"title\": \"Rust basics\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "GET",
+            "url": "{{q3_url}}/sessions/99999",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"session not found\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed id",
+          "request": {
+            "method": "GET",
+            "url": "{{q3_url}}/sessions/abc",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q4",
+      "item": [
+        {
+          "name": "Title '  Rust lab  ', seats 5",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"  Rust lab  \", \"seats\": 5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"title\": \"Rust lab\", \"seats\": 5};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Title 'Minimum', seats 1",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Minimum\", \"seats\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"title\": \"Minimum\", \"seats\": 1};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Title 'Maximum', seats 20",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Maximum\", \"seats\": 20}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"title\": \"Maximum\", \"seats\": 20};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Title '   ', seats 5",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"   \", \"seats\": 5}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid session\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Title 'No seats', seats 0",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"No seats\", \"seats\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid session\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Title 'Too many', seats 21",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Too many\", \"seats\": 21}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid session\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Title 'Wrong type', seats '5'",
+          "request": {
+            "method": "POST",
+            "url": "{{q4_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Wrong type\", \"seats\": \"5\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q5",
+      "item": [
+        {
+          "name": "Borrow and preserve original",
+          "request": {
+            "method": "POST",
+            "url": "{{q5_url}}/preview",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"  Async clinic  \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"original\": \"  Async clinic  \", \"normalized\": \"Async clinic\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Blank title",
+          "request": {
+            "method": "POST",
+            "url": "{{q5_url}}/preview",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"   \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"title required\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q6",
+      "item": [
+        {
+          "name": "Room 1, minimum 3",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions?min_seats=3",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"room_id\": 1};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Session ids and order\", () => pm.expect(pm.response.json().sessions.map(x => x.id)).to.eql([1]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Room 1, minimum 2",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions?min_seats=2",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"room_id\": 1};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Session ids and order\", () => pm.expect(pm.response.json().sessions.map(x => x.id)).to.eql([1, 2]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Room 2, minimum 3",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/2/sessions?min_seats=3",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"room_id\": 2};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Session ids and order\", () => pm.expect(pm.response.json().sessions.map(x => x.id)).to.eql([3]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Room 1, minimum 20",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions?min_seats=20",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"room_id\": 1};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Session ids and order\", () => pm.expect(pm.response.json().sessions.map(x => x.id)).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Room 99999, minimum 0",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/99999/sessions?min_seats=0",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"room_id\": 99999};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Session ids and order\", () => pm.expect(pm.response.json().sessions.map(x => x.id)).to.eql([]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid minimum -1",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions?min_seats=-1",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid min_seats\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid minimum 21",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions?min_seats=21",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid min_seats\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid minimum abc",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions?min_seats=abc",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing query field",
+          "request": {
+            "method": "GET",
+            "url": "{{q6_url}}/rooms/1/sessions",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q7",
+      "item": [
+        {
+          "name": "Valid header and JSON",
+          "request": {
+            "method": "POST",
+            "url": "{{q7_url}}/preview",
+            "header": [
+              {
+                "key": "X-Workshop-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Headers lab\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"client\": \"postman\", \"title\": \"Headers lab\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing client header",
+          "request": {
+            "method": "POST",
+            "url": "{{q7_url}}/preview",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Headers lab\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"client header required\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Blank client header",
+          "request": {
+            "method": "POST",
+            "url": "{{q7_url}}/preview",
+            "header": [
+              {
+                "key": "X-Workshop-Client",
+                "value": "   "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Headers lab\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"client header required\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed JSON",
+          "request": {
+            "method": "POST",
+            "url": "{{q7_url}}/preview",
+            "header": [
+              {
+                "key": "X-Workshop-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong JSON field type",
+          "request": {
+            "method": "POST",
+            "url": "{{q7_url}}/preview",
+            "header": [
+              {
+                "key": "X-Workshop-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": 12}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong Content-Type",
+          "request": {
+            "method": "POST",
+            "url": "{{q7_url}}/preview",
+            "header": [
+              {
+                "key": "X-Workshop-Client",
+                "value": "postman"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/plain"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Headers lab\"}",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 415\", function () { pm.response.to.have.status(415); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q8",
+      "item": [
+        {
+          "name": "Existing session",
+          "request": {
+            "method": "PATCH",
+            "url": "{{q8_url}}/sessions/1/seats",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"seats\": 7}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 204\", function () { pm.response.to.have.status(204); });",
+                  "pm.test(\"Empty body\", () => pm.expect(pm.response.text()).to.eql(\"\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "PATCH",
+            "url": "{{q8_url}}/sessions/99999/seats",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"seats\": 7}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"session not found\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid seats 0",
+          "request": {
+            "method": "PATCH",
+            "url": "{{q8_url}}/sessions/1/seats",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"seats\": 0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid seats\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid seats 21",
+          "request": {
+            "method": "PATCH",
+            "url": "{{q8_url}}/sessions/1/seats",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"seats\": 21}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid seats\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q9",
+      "item": [
+        {
+          "name": "First allowed",
+          "request": {
+            "method": "POST",
+            "url": "{{q9_url}}/visit",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"visits\": 1};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Blocked once",
+          "request": {
+            "method": "POST",
+            "url": "{{q9_url}}/visit",
+            "header": [
+              {
+                "key": "X-Maintenance",
+                "value": "on"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 503\", function () { pm.response.to.have.status(503); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"maintenance\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Blocked twice",
+          "request": {
+            "method": "POST",
+            "url": "{{q9_url}}/visit",
+            "header": [
+              {
+                "key": "X-Maintenance",
+                "value": "on"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 503\", function () { pm.response.to.have.status(503); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"maintenance\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Second allowed",
+          "request": {
+            "method": "POST",
+            "url": "{{q9_url}}/visit",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"visits\": 2};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Q10",
+      "item": [
+        {
+          "name": "Create and capture Location",
+          "request": {
+            "method": "POST",
+            "url": "{{q10_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"  Final lab  \", \"seats\": 4, \"room_id\": 2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () { pm.response.to.have.status(201); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"title\": \"Final lab\", \"seats\": 4, \"room_id\": 2};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Generated id and Location\", function () {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.id).to.be.a(\"number\");",
+                  "  pm.expect(data.id).to.be.above(0);",
+                  "  pm.expect(pm.response.headers.get(\"Location\")).to.eql(\"/sessions/\" + data.id);",
+                  "  pm.collectionVariables.set(\"q10_location\", pm.response.headers.get(\"Location\"));",
+                  "  pm.collectionVariables.set(\"q10_id\", String(data.id));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Follow returned Location",
+          "request": {
+            "method": "GET",
+            "url": "{{q10_url}}{{q10_location}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"title\": \"Final lab\", \"seats\": 4, \"room_id\": 2};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});",
+                  "pm.test(\"Same persisted id\", () => pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get(\"q10_id\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "unknown room 'Valid title'",
+          "request": {
+            "method": "POST",
+            "url": "{{q10_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Valid title\", \"seats\": 4, \"room_id\": 99999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"unknown room\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "invalid session '   '",
+          "request": {
+            "method": "POST",
+            "url": "{{q10_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"   \", \"seats\": 4, \"room_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid session\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "invalid session 'Invalid seats'",
+          "request": {
+            "method": "POST",
+            "url": "{{q10_url}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\": \"Invalid seats\", \"seats\": 21, \"room_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422\", function () { pm.response.to.have.status(422); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"invalid session\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Missing session",
+          "request": {
+            "method": "GET",
+            "url": "{{q10_url}}/sessions/99999",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () { pm.response.to.have.status(404); });",
+                  "pm.test(\"Expected JSON fields\", function () {",
+                  "  const expected = {\"error\": \"session not found\"};",
+                  "  const actual = pm.response.json();",
+                  "  Object.keys(expected).forEach(k => pm.expect(actual[k]).to.eql(expected[k]));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Malformed id",
+          "request": {
+            "method": "GET",
+            "url": "{{q10_url}}/sessions/abc",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+PG_PORT=${P6_STAGE1_DB_PORT:-55461}
+CONTAINER=p6-stage1-practice-db
+IMAGE=postgres:16-alpine
+validate_question() {
+ case "${1:-}" in 1|2|3|4|5|6|7|8|9|10) ;; *) echo "Question must be 1 through 10." >&2; exit 1;; esac
+ Q=$(printf '%02d' "$1")
+ DB="s1_q$Q"
+}
+require_owned_container() {
+ local owner
+ owner=$(docker inspect -f '{{index .Config.Labels "p6.stage1.root"}}' "$CONTAINER" 2>/dev/null) || {
+   echo "Database missing. Run bin/prepare." >&2; exit 1;
+ }
+ [[ "$owner" == "$ROOT" ]] || { echo "Container belongs to another folder; no changes made." >&2; exit 1; }
+}

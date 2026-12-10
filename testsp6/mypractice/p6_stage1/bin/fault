@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "$0")/common"
+validate_question "${1:-}"
+case "$1" in 2|3|10) ;; *) echo "Fault exercise is for Q2, Q3, or Q10 only." >&2; exit 1;; esac
+require_owned_container
+case "${2:-}" in
+ on) sql='ALTER TABLE sessions RENAME TO sessions_faulted;' ;;
+ off) sql='ALTER TABLE sessions_faulted RENAME TO sessions;' ;;
+ *) echo "Usage: bin/fault N on|off" >&2; exit 1;;
+esac
+docker exec "$CONTAINER" psql -X -v ON_ERROR_STOP=1 -U practice -d "$DB" -c "$sql"
+echo "Fault ${2} for Q$1. Always turn it off before resetting this question."

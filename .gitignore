@@ -101,3 +101,9 @@
 /Week6/unit1/logging-practice/basic_logs.txt
 /Week6/unit1/logging-practice/logs.jsonl
 /-files --others --exclude-standard |
+
+# P6 assessment database state and generated machine-specific configuration.
+/testsp6/checkin6_five/.environment
+/testsp6/checkin6_five/.database/
+/testsp6/checkin6_five/database-startup.log
+/testsp6/checkin6_five/database-server.log

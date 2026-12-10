@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+q="${1:?Usage: bin/db QUESTION [psql options]}"
+case "$q" in 2|3|4|5) ;; *) echo 'Database questions: 2 3 4 5' >&2; exit 1;; esac
+shift
+printf -v id '%02d' "$q"
+exec "$root/bin/db-admin" -d "p6f_q$id" "$@"

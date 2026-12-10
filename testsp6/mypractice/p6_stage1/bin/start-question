@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "$0")/common"
+validate_question "${1:-}"
+export DATABASE_URL="postgres://practice:stage1_local@127.0.0.1:$PG_PORT/$DB"
+exec cargo run --quiet --locked --manifest-path "$ROOT/api/Cargo.toml" --bin "q$Q"

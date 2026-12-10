@@ -1,0 +1,54 @@
+[package]
+name = "academy-api"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+resolver = "3"
+autobins = false
+
+[dependencies]
+axum = "=0.8.1"
+tokio = { version = "=1.43.0", features = ["macros", "rt", "net", "time", "sync"] }
+serde = { version = "=1.0.217", features = ["derive"] }
+serde_json = "=1.0.138"
+sqlx = { version = "=0.8.3", default-features = false, features = ["runtime-tokio", "postgres", "json"] }
+tracing = "=0.1.41"
+tracing-subscriber = { version = "=0.3.19", features = ["json", "env-filter"] }
+log = "=0.4.25"
+utoipa = "=5.3.1"
+futures = "=0.3.31"
+home = "=0.5.11"
+reqwest = { version = "=0.12.12", default-features = false, features = ["json"] }
+
+
+[features]
+q01 = []
+q02 = []
+q03 = []
+q04 = []
+q05 = []
+
+[[bin]]
+name = "q01"
+path = "questions/q01.rs"
+required-features = ["q01"]
+
+[[bin]]
+name = "q02"
+path = "questions/q02.rs"
+required-features = ["q02"]
+
+[[bin]]
+name = "q03"
+path = "questions/q03.rs"
+required-features = ["q03"]
+
+[[bin]]
+name = "q04"
+path = "questions/q04.rs"
+required-features = ["q04"]
+
+[[bin]]
+name = "q05"
+path = "questions/q05.rs"
+required-features = ["q05"]

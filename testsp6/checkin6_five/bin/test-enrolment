@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+source "$root/.environment"
+export API_BASE="${API_BASE:-http://127.0.0.1:8305}"
+export DATABASE_URL="${DATABASE_PREFIX}p6f_q05${DATABASE_SUFFIX}"
+exec cargo test --offline --locked --manifest-path "$root/api/Cargo.toml" --test enrolment --features q05 "$@"

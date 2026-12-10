@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname -- "$0")/common"
+validate_question "${1:-}"
+require_owned_container
+if [[ $# -gt 1 ]]; then
+ exec docker exec "$CONTAINER" psql -X -v ON_ERROR_STOP=1 -U practice -d "$DB" -c "$2"
+fi
+exec docker exec -it "$CONTAINER" psql -X -v ON_ERROR_STOP=1 -U practice -d "$DB"

@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "$0")/.." && pwd)"
+q="${1:?Usage: bin/reset-question QUESTION}"
+"$root/bin/db" "$q" -v ON_ERROR_STOP=1 < "$root/sql/reset.sql"
+echo "Question $q data reset. Source files were retained."

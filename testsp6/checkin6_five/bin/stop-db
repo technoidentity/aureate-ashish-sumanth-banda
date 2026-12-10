@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /run/current-system/sw/bin/docker rm -f checkin6_five-1000-20261209194416-220704
